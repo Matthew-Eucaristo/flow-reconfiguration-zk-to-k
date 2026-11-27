@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+
+\title{On Group-to-Integer Flow Reconfiguration Connectivity for $k \le 5$ and Sharpness of Single-Step Edge Lifting at $k \ge 6$}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Esperet, Hendrey, Lagoutte, Marseloo, Norin, and Steiner (\emph{Nowhere-zero flow reconfiguration}, arXiv:2512.17342, Problem~2.6) asked whether connectivity of the modular flow reconfiguration graph $\mathcal{F}(G,\mathbb{Z}_k)$ implies connectivity of the integer flow reconfiguration graph $\mathcal{F}(G,k)$, noting that this was open even for $k=4$.
+We resolve this problem affirmatively for all $k \in \{2,3,4,5\}$ using Hoffman's circulation theorem, establishing an explicit linear diameter bound between $\mathcal{F}(G,\mathbb{Z}_k)$ and $\mathcal{F}(G,k)$.
+More generally, for every $k \ge 2$, every edge of $\mathcal{F}(G,\mathbb{Z}_k)$ corresponding to a cycle shift by $\pm 1$ or $\pm 2 \pmod k$ lifts directly to an edge between the corresponding fibers in $\mathcal{F}(G,k)$.
+Finally, we prove that this single-step edge-lifting mechanism is sharp: for every $k \ge 6$, there exists a $2$-edge-connected simple graph $H_k$ on $4k+6$ vertices and $8k+3$ edges with adjacent nowhere-zero $\mathbb{Z}_k$-flows $f_1, f_2$ (differing by $3$ on a $(4k+2)$-cycle) such that no integer $k$-flow lift of $f_1$ is adjacent in $\mathcal{F}(H_k,k)$ to any integer $k$-flow lift of $f_2$.
+\end{abstract}
+
+\section{Preliminaries}
+
+All graphs considered are finite loopless multigraphs with a fixed underlying reference orientation $D$.
+For an abelian group $A$, a \emph{nowhere-zero $A$-flow} is a function $f : E(G) \to A \setminus \{0\}$ satisfying
+$\sum_{e \in \delta^+(v)} f(e) = \sum_{e \in \delta^-(v)} f(e)$ at every vertex $v \in V(G)$.
+For an integer $k \ge 2$, a \emph{nowhere-zero $k$-flow} is a $\mathbb{Z}$-flow $g : E(G) \to \{-(k-1),\dots,-1,1,\dots,k-1\}$.
+The \emph{reconfiguration graph} $\mathcal{F}(G,\mathbb{Z}_k)$ (resp.\ $\mathcal{F}(G,k)$) has all nowhere-zero $\mathbb{Z}_k$-flows (resp.\ $k$-flows) as vertices, with two flows adjacent if and only if the support of their difference is a cycle (a connected $2$-regular subgraph of $G$). The empty graph is considered connected.
+
+Let $\pi : V(\mathcal{F}(G,k)) \to V(\mathcal{F}(G,\mathbb{Z}_k))$ denote reduction modulo $k$.
+By Tutte's theorem, $\pi$ is surjective.
+For $X \subseteq V(G)$, let $\delta^+(X)$ and $\delta^-(X)$ denote the sets of arcs leaving and entering $X$, respectively, and write $\partial \phi(v) := \sum_{e \in \delta^+(v)} \phi(e) - \sum_{e \in \delta^-(v)} \phi(e)$.
+
+\section{Fiber Connectivity and Single-Step Lifting}
+
+\begin{lemma}[Fiber connectivity]\label{lem:fiber}
+Let $G$ be a loopless multigraph and $k \ge 2$.
+For every nowhere-zero $\mathbb{Z}_k$-flow $f$ of $G$, the fiber $\pi^{-1}(f)$ induces a connected subgraph of $\mathcal{F}(G,k)$ of diameter at most $\lfloor |E(G)|/2 \rfloor$.
+\end{lemma}
+
+\begin{proof}
+Let $g, g' \in \pi^{-1}(f)$. For every $e \in E(G)$, we have $|g(e)| < k$, $|g'(e)| < k$, and $g'(e) - g(e) \equiv 0 \pmod k$, so $(g' - g)(e) \in \{-k, 0, k\}$.
+Reversing the reference orientation of each edge with $(g' - g)(e) = -k$, we may assume $(g' - g)(e) \in \{0, k\}$ for all $e \in E(G)$.
+Then $(g' - g)/k$ is a $\{0,1\}$-flow, so its support is an Eulerian digraph and decomposes into $t \le \lfloor |E(G)|/2 \rfloor$ edge-disjoint directed cycles $D_1, \dots, D_t$.
+Setting $g_0 = g$ and $g_i = g_{i-1} + k \cdot \mathbf{1}_{D_i}$ for $1 \le i \le t$, edge-disjointness guarantees that $g_i(e) \in \{g(e), g'(e)\}$ for every $i$ and $e$.
+Thus each $g_i$ is a nowhere-zero $k$-flow with $\supp(g_i - g_{i-1}) = D_i$, giving a path of length $t \le \lfloor |E(G)|/2 \rfloor$ in $\mathcal{F}(G,k)$ from $g$ to $g'$.
+\end{proof}
+
+\begin{lemma}[Single-step lifting for shifts by $\pm 1, \pm 2 \pmod k$]\label{lem:lift}
+Let $G$ be a loopless multigraph, let $k \ge 2$, and let $f_1, f_2$ be adjacent in $\mathcal{F}(G,\mathbb{Z}_k)$ with $\supp(f_2 - f_1) = C$.
+Suppose that along one of the two cyclic orientations of $C$, the constant value $\bar{a} \in \mathbb{Z}_k \setminus \{0\}$ of $f_2 - f_1$ has representative $a \in \{1, 2\}$.
+Then there exist lifts $g_1 \in \pi^{-1}(f_1)$ and $g_2 \in \pi^{-1}(f_2)$ such that $g_1$ and $g_2$ are adjacent in $\mathcal{F}(G,k)$.
+\end{lemma}
+
+\begin{proof}
+Reorient edges of $C$ so that $C$ is a directed cycle and $(f_2 - f_1)(e) = \bar{a}$ for every $e \in C$; orient edges outside $C$ arbitrarily.
+For each $e \in E(G)$, let $r(e) \in \{1, \dots, k-1\}$ be the unique representative of $f_1(e) \pmod k$.
+Since $f_2(e) \equiv r(e) + a \not\equiv 0 \pmod k$ for all $e \in C$, we have $r(e) \neq k - a$ on $C$.
+Partition $C$ into $C_> := \{e \in C : r(e) > k - a\}$ and $C_< := \{e \in C : r(e) < k - a\}$.
+Define integer bounds $l(e) := r(e) - k$ for all $e \in E(G)$, and
+\[
+u(e) := \begin{cases}
+r(e) - k & \text{if } e \in C_>, \\
+r(e)     & \text{if } e \notin C_>.
+\end{cases}
+\]
+We seek an integer flow $g_1$ satisfying $g_1(e) \equiv r(e) \pmod k$ and $l(e) \le g_1(e) \le u(e)$ for all $e \in E(G)$.
+Writing $g_1(e) = r(e) + k h(e)$, this is equivalent to an integer function $h : E(G) \to \mathbb{Z}$ with $\partial h(v) = d(v) := -\frac{1}{k}\partial r(v) \in \mathbb{Z}$ for all $v \in V(G)$ (integral since $f_1$ is a $\mathbb{Z}_k$-flow) and $l_h(e) \le h(e) \le u_h(e)$, where $l_h(e) = -1$ for all $e$, $u_h(e) = -1$ for $e \in C_>$, and $u_h(e) = 0$ for $e \notin C_>$.
+
+By Hoffman's circulation theorem, such an integer $h$ exists if and only if for every $X \subseteq V(G)$,
+\[
+\sum_{e \in \delta^+(X)} u_h(e) - \sum_{e \in \delta^-(X)} l_h(e) \ge \sum_{v \in X} d(v).
+\]
+Multiplying by $k$ and using $k \sum_{v \in X} d(v) = -\sum_{v \in X} \partial r(v) = -\sum_{e \in \delta^+(X)} r(e) + \sum_{e \in \delta^-(X)} r(e)$, this is equivalent to
+\[
+\Delta(X) := \sum_{e \in \delta^+(X)} u(e) - \sum_{e \in \delta^-(X)} l(e) \ge 0 \qquad \forall X \subseteq V(G).
+\]
+For every $e \notin C$, we have $u(e) = r(e) \ge 1$ if $e \in \delta^+(X)$ and $-l(e) = k - r(e) \ge 1$ if $e \in \delta^-(X)$.
+Thus it suffices to show $\Delta_C(X) := \sum_{e \in C \cap \delta^+(X)} u(e) - \sum_{e \in C \cap \delta^-(X)} l(e) \ge 0$.
+\begin{itemize}
+\item If $a = 1$, then $C_> = \emptyset$, so $u(e) \ge 1$ on $C \cap \delta^+(X)$ and $-l(e) \ge 2$ on $C \cap \delta^-(X)$, giving $\Delta_C(X) \ge 0$.
+\item If $a = 2$, then $C_> = \{e \in C : r(e) = k-1\}$ (so $u(e) = -1$ and $-l(e) = 1$ on $C_>$), while every $e \in C_<$ satisfies $1 \le r(e) \le k-3$ (so $u(e) \ge 1$ and $-l(e) = k - r(e) \ge 3$).
+Let $p_+ = |C_> \cap \delta^+(X)|$, $q_+ = |C_< \cap \delta^+(X)|$, $p_- = |C_> \cap \delta^-(X)|$, and $q_- = |C_< \cap \delta^-(X)|$.
+Since $C$ is a directed cycle, $p_+ + q_+ = p_- + q_-$, hence $p_+ = p_- + q_- - q_+$, and
+\[
+\Delta_C(X) \ge -p_+ + q_+ + p_- + 3 q_- = -(p_- + q_- - q_+) + q_+ + p_- + 3 q_- = 2q_+ + 2q_- \ge 0.
+\]
+\end{itemize}
+Hence $\Delta(X) \ge 0$ for all $X \subseteq V(G)$, so the desired integer $k$-flow $g_1 \in \pi^{-1}(f_1)$ exists.
+
+Now set $g_2 := g_1 + a \cdot \mathbf{1}_C$. Then $g_2$ is an integer flow with $\supp(g_2 - g_1) = C$ and $g_2 \equiv f_2 \pmod k$.
+For $e \notin C$, $g_2(e) = g_1(e) \in \{-(k-1),\dots,k-1\}\setminus\{0\}$.
+For $e \in C_>$ (only possible when $a = 2$), $g_1(e) = -1$ and $g_2(e) = +1$.
+For $e \in C_<$, we have $1 \le r(e) \le k - a - 1$; thus if $g_1(e) = r(e)$ then $g_2(e) = r(e) + a \in \{a+1,\dots,k-1\}$, and if $g_1(e) = r(e) - k$ then $g_2(e) = r(e) - k + a \in \{-(k-1-a),\dots,-1\}$.
+Therefore $g_2 \in \pi^{-1}(f_2)$ and $g_1 g_2 \in E(\mathcal{F}(G,k))$.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a loopless multigraph and $k \in \{2,3,4,5\}$.
+Then $\mathcal{F}(G,\mathbb{Z}_k)$ is connected if and only if $\mathcal{F}(G,k)$ is connected.
+Moreover, when both are non-empty and connected,
+\[
+\diam \mathcal{F}(G,\mathbb{Z}_k) \le \diam \mathcal{F}(G,k) \le \diam \mathcal{F}(G,\mathbb{Z}_k)\left(\left\lfloor \frac{|E(G)|}{2}\right\rfloor + 1\right) + \left\lfloor \frac{|E(G)|}{2}\right\rfloor.
+\]
+\end{theorem}
+
+\begin{proof}
+The forward implication $\mathcal{F}(G,k)$ connected $\Rightarrow$ $\mathcal{F}(G,\mathbb{Z}_k)$ connected (and the lower diameter bound) follows by projecting paths modulo $k$ (Observation~2.5 of \cite{EHLMS}).
+Conversely, suppose $\mathcal{F}(G,\mathbb{Z}_k)$ is connected (if empty, then $\mathcal{F}(G,k)$ is also empty by Tutte's theorem).
+For $k \in \{2,3,4,5\}$, every $\bar{a} \in \mathbb{Z}_k \setminus \{0\}$ has either $\bar{a}$ or $-\bar{a}$ in $\{1,2\}$.
+Given $g, g' \in \mathcal{F}(G,k)$, let $f_0, f_1, \dots, f_s$ be a shortest path from $\pi(g)$ to $\pi(g')$ in $\mathcal{F}(G,\mathbb{Z}_k)$ ($s \le \diam \mathcal{F}(G,\mathbb{Z}_k)$).
+By Lemma~\ref{lem:lift}, for each $0 \le i < s$ there is an edge $u_i v_{i+1} \in E(\mathcal{F}(G,k))$ with $u_i \in \pi^{-1}(f_i)$ and $v_{i+1} \in \pi^{-1}(f_{i+1})$.
+Setting $v_0 := g$ and $u_s := g'$, Lemma~\ref{lem:fiber} connects $v_i$ to $u_i$ inside $\pi^{-1}(f_i)$ in at most $\lfloor |E(G)|/2 \rfloor$ steps for each $0 \le i \le s$.
+Concatenating these paths yields a path in $\mathcal{F}(G,k)$ from $g$ to $g'$ of length at most $s + (s+1)\lfloor |E(G)|/2 \rfloor$.
+\end{proof}
+
+\section{Sharpness of Single-Step Edge Lifting for $k \ge 6$}
+
+\begin{theorem}\label{thm:sharp}
+For every integer $k \ge 6$, there exists a $2$-edge-connected simple graph $H_k$ on $4k+6$ vertices and $8k+3$ edges, together with adjacent nowhere-zero $\mathbb{Z}_k$-flows $f_1, f_2$ (with $\supp(f_2 - f_1)$ a $(4k+2)$-cycle $C$ and $f_2 - f_1 = 3 \cdot \mathbf{1}_C \pmod k$), such that no lift $g_1 \in \pi^{-1}(f_1)$ is adjacent in $\mathcal{F}(H_k, k)$ to any lift $g_2 \in \pi^{-1}(f_2)$.
+\end{theorem}
+
+\begin{proof}
+Construct $H_k$ on $4k+6$ vertices $\{x_i, y_i, u_i, w_i : 0 \le i < k\} \cup \{h_x, h_y, h_u, h_w, z_1, z_2\}$ with the following $8k+3$ directed arcs and $\mathbb{Z}_k$-flow values $r_1(e) \in \{1,\dots,k-1\}$:
+\begin{itemize}
+\item A $(4k+2)$-cycle $C$: for $0 \le i < k$, $x_i \to y_i$ ($r_1 = k-2$), $y_i \to x_{i+1}$ for $i < k-1$ and $y_{k-1} \to z_1$ ($r_1 = k-1$); $z_1 \to u_0$ ($r_1 = 1$); for $0 \le i < k$, $u_i \to w_i$ ($r_1 = 2$), $w_i \to u_{i+1}$ for $i < k-1$ and $w_{k-1} \to z_2$ ($r_1 = 1$); $z_2 \to x_0$ ($r_1 = k-1$).
+\item One splice arc $z_1 \to z_2$ ($r_1 = k-2$).
+\item $4k$ hub arcs (all $r_1 = 1$): $x_i \to h_x$, $h_y \to y_i$, $h_u \to u_i$, and $w_i \to h_w$ for $0 \le i < k$.
+\end{itemize}
+By inspection $H_k$ is simple and $2$-edge-connected, $r_1$ satisfies conservation modulo $k$ at every vertex (since $k \cdot 1 \equiv 0 \pmod k$ at each hub), and since $r_1(e) \in \{1, 2, k-2, k-1\}$ on $C$ and $k \ge 6$, we have $r_1(e) + 3 \not\equiv 0 \pmod k$ on $C$, so $f_2 := f_1 + 3 \cdot \mathbf{1}_C \pmod k$ is a nowhere-zero $\mathbb{Z}_k$-flow.
+
+Suppose for contradiction that $g_1 \in \pi^{-1}(f_1)$ and $g_2 \in \pi^{-1}(f_2)$ are adjacent in $\mathcal{F}(H_k,k)$.
+Then $\supp(g_2 - g_1) = C$, so $g_2 - g_1 = c \cdot \mathbf{1}_C$ for some integer $c \equiv 3 \pmod k$ with $|c| \le 2k-2$.
+Thus $c \in \{3 - 2k,\, 3 - k,\, 3,\, 3 + k\}$.
+\begin{itemize}
+\item If $c = 3 + k$, then on $y_0 \to x_1$ ($r_1 = k-1$) we have $g_1(e) \ge -1$, so $g_2(e) \ge k + 2 > k-1$, impossible.
+\item If $c = 3 - 2k$, then on $z_1 \to u_0$ ($r_1 = 1$) we have $g_1(e) \le 1$, so $g_2(e) \le 4 - 2k < -(k-1)$, impossible.
+\item If $c = 3$, consider the cut $X_1 := \{x_0,\dots,x_{k-1}, h_x\}$.
+The arcs crossing $X_1$ are precisely the $k$ out-arcs $x_i \to y_i$ ($r_1 = k-2$) and the $k$ in-arcs $y_{i-1} \to x_i$ and $z_2 \to x_0$ ($r_1 = k-1$).
+For $g_2 = g_1 + 3 \cdot \mathbf{1}_C$ to stay in $[-(k-1), k-1]$, every out-arc $x_i \to y_i$ must have $g_1(e) = -2$, while every in-arc has $g_1(e) \in \{-1, k-1\}$, hence $g_1(e) \ge -1$.
+Therefore
+\[
+0 = \sum_{e \in \delta^+(X_1)} g_1(e) - \sum_{e \in \delta^-(X_1)} g_1(e) \le k(-2) - k(-1) = -k < 0,
+\]
+a contradiction.
+\item If $c = 3 - k$, consider the cut $U_1 := \{u_0,\dots,u_{k-1}, h_u\}$.
+The arcs crossing $U_1$ are precisely the $k$ out-arcs $u_i \to w_i$ ($r_1 = 2$) and the $k$ in-arcs $w_{i-1} \to u_i$ and $z_1 \to u_0$ ($r_1 = 1$).
+For $g_2 = g_1 - (k-3)\mathbf{1}_C$ to stay in $[-(k-1), k-1]$, every out-arc $u_i \to w_i$ must have $g_1(e) = +2$, while every in-arc has $g_1(e) \in \{1-k, +1\}$, hence $g_1(e) \le 1$.
+Therefore
+\[
+0 = \sum_{e \in \delta^+(U_1)} g_1(e) - \sum_{e \in \delta^-(U_1)} g_1(e) \ge k(2) - k(1) = +k > 0,
+\]
+a contradiction.
+\end{itemize}
+Thus no lift of $f_1$ is adjacent to any lift of $f_2$ in $\mathcal{F}(H_k,k)$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{EHLMS}
+L.~Esperet, K.~Hendrey, A.~Lagoutte, M.~Marseloo, S.~Norin, and R.~Steiner,
+\emph{Nowhere-zero flow reconfiguration},
+arXiv:2512.17342 (2025--2026).
+\end{thebibliography}
+
+\end{document}
